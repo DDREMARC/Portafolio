@@ -8,3 +8,9 @@ qa-screenshots/
 *.pre-text
 *.pre-proy
 *.orig
+next-app/
+CLAUDE.md
+**/CLAUDE.md
+AGENTS.md
+graphify-out/
+.claude/
