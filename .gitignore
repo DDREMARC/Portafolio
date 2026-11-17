@@ -1,0 +1,10 @@
+node_modules/
+react-bits-kit/
+portfolio-final.bak/
+qa-screenshots/
+*.pre-afinado
+*.pre-fondo
+*.pre-nav
+*.pre-text
+*.pre-proy
+*.orig
