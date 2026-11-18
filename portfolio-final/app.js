@@ -813,12 +813,17 @@
         mi.alt = img ? img.alt : '';
       }
       const set = (id, txt) => { const el = $(id); if (el) el.textContent = txt; };
-      set('#modal-lang', d.lang || 'Sin lenguaje');
+      set('#modal-lang', d.langLabel || d.lang || 'Sin lenguaje');
       set('#modal-stars', '★ ' + (d.stars || '0'));
       set('#modal-title', d.repo || $('.project-name', card).textContent);
       set('#modal-description', d.desc || 'Repositorio de GitHub sin descripción.');
       const link = $('#modal-link');
-      if (link && d.url && isHttpUrl(d.url)) link.href = d.url;
+      if (link) {
+        // data-url="#" (o vacío) = enlace pendiente: sin botón, para no dejar el href de la tarjeta anterior
+        const hasUrl = !!d.url && d.url.trim() !== '#' && isHttpUrl(d.url);
+        if (hasUrl) { link.href = d.url; link.hidden = false; }
+        else { link.hidden = true; link.removeAttribute('href'); }
+      }
       const home = $('#modal-homepage');
       if (home) {
         if (d.homepage && isHttpUrl(d.homepage)) { home.href = d.homepage; home.hidden = false; }
@@ -827,6 +832,9 @@
     };
 
     document.addEventListener('click', (e) => {
+      // Enlace de tarjeta pendiente (href="#"): no navegar ni saltar al inicio
+      const dead = e.target.closest('.project-card a[href="#"]');
+      if (dead) { e.preventDefault(); return; }
       const opener = e.target.closest('[data-open-modal]');
       if (opener) {
         const card = opener.closest('.project-card');

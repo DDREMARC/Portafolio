@@ -1,6 +1,6 @@
 /* =========================================================
    fx-projects.js - CardSwap (React Bits) en JS vanilla + GSAP clásico
-   Convierte la cuadrícula #projects-grid (12 .project-card) en una pila 3D
+   Convierte la cuadrícula #projects-grid (N .project-card) en una pila 3D
    compacta que rota sola cada ~4 s. Port del patrón de
    react-bits-kit/.../Components/CardSwap (pila en perspectiva, la tarjeta
    frontal cae y las demás avanzan una posición) usando vendor/gsap.min.js.

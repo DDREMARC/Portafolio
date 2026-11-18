@@ -229,7 +229,7 @@
       <!-- TAB 1: PROJECTS -->
       <div class="tab-panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-panel="projects">
         <!--
-          #projects-grid ya trae las 12 tarjetas con datos reales de GitHub.
+          #projects-grid ya trae las tarjetas (12 con datos reales de GitHub + 1 con enlace pendiente, data-url="#").
           Hooks: .project-card[data-repo|data-url|data-lang|data-stars|data-desc|data-image]
                  [data-open-modal] abre #project-modal (alternar .is-open + aria-hidden).
           La portada de cada tarjeta es CSS por lenguaje ([data-lang]); data-image es opcional
@@ -423,6 +423,24 @@
                 <span class="mono-tag project-stars"><svg class="icon"><use href="#i-star"/></svg>0</span>
                 <div class="project-actions">
                   <a class="icon-link" href="https://github.com/DDREMARC/SEM_05" target="_blank" rel="noopener noreferrer" aria-label="Abrir SEM_05 en GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+                  <button class="btn btn-glass btn-sm" type="button" data-open-modal>Details <svg class="icon"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- TODO: URL real de InfinityFree/GitHub -->
+          <!-- data-url="#" = enlace pendiente: app.js lo ignora (modal sin botón de GitHub, icono sin navegar). data-lang="HTML" elige la portada CSS; data-lang-label es el texto mostrado. -->
+          <article class="project-card glass" data-repo="Landing page responsive" data-url="#" data-lang="HTML" data-lang-label="HTML/CSS/JS" data-stars="0" data-desc="Landing page adaptada a todo tipo de dispositivos. 5 secciones: Home, About Us, Galería, Contacto... Alojada en InfinityFree. Formulario de contacto funcional. Todos los archivos también en GitHub.">
+            <div class="project-media">
+              <span class="project-lang">HTML/CSS/JS</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-name">Landing page responsive</h3>
+              <p class="project-desc">Landing page adaptada a todo tipo de dispositivos. 5 secciones: Home, About Us, Galería, Contacto... Alojada en InfinityFree. Formulario de contacto funcional. Todos los archivos también en GitHub.</p>
+              <div class="project-foot">
+                <span class="mono-tag project-stars"><svg class="icon"><use href="#i-star"/></svg>0</span>
+                <div class="project-actions">
+                  <a class="icon-link" href="#" aria-disabled="true" aria-label="Enlace del proyecto Landing page responsive: pendiente"><svg class="icon"><use href="#i-github"/></svg></a>
                   <button class="btn btn-glass btn-sm" type="button" data-open-modal>Details <svg class="icon"><use href="#i-arrow"/></svg></button>
                 </div>
               </div>
