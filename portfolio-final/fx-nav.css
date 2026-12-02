@@ -78,16 +78,16 @@
 .nav-pill.gn.gn-more-l .gn-stage { -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px); mask-image: linear-gradient(90deg, transparent, #000 22px); }
 .nav-pill.gn.gn-more-l.gn-more-r .gn-stage { -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); }
 
-/* Tallas: calculadas para que 5 items quepan SIN scroll incluso con la fuente de reserva (Segoe UI/system-ui,
-   más ancha que Inter) a 320, 360, 375, 390 px. */
+/* Tallas: ajustadas para que los 5 items quepan sin scroll desde 375px; por debajo puede activarse
+   el modo scroll (.gn-scroll) de la barra. */
 @media (max-width: 760px) {
   .nav-pill.gn { --gn-x: 14px; --gn-y: 8px; }
 }
 @media (max-width: 480px) {
-  .nav-pill.gn { --gn-x: 9px; --gn-y: 11px; --gn-font: 0.8rem; --gn-gap: 1px; }  /* objetivo táctil de 44px de alto */
+  .nav-pill.gn { --gn-x: 7px; --gn-y: 11px; --gn-font: 0.78rem; --gn-gap: 1px; }  /* objetivo táctil de 44px de alto */
 }
 @media (max-width: 400px) {
-  .nav-pill.gn { --gn-x: 7px; --gn-font: 0.76rem; }
+  .nav-pill.gn { --gn-x: 5px; --gn-font: 0.72rem; }
 }
 @media (max-width: 340px) {
   .nav-pill.gn { --gn-x: 5px; --gn-font: 0.7rem; }

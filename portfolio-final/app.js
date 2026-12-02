@@ -328,7 +328,7 @@
     const avatar = $('#lanyard-avatar');
     if (avatar) {
       avatar.addEventListener('error', () => {
-        const initial = (($('#lanyard-name') || {}).textContent || 'D').trim().charAt(0).toUpperCase() || 'D';
+        const initial = (($('#lanyard-name') || {}).textContent || 'A').trim().charAt(0).toUpperCase() || 'A';
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" fill="#18181c"/>' +
           '<text x="80" y="104" font-family="sans-serif" font-size="84" font-weight="700" text-anchor="middle" fill="#F97316">' + initial + '</text></svg>';
         avatar.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -892,7 +892,7 @@
     if (!links.length) return;
     const map = [
       ['home', 'home'], ['about', 'about'], ['portfolio', 'portfolio'],
-      ['security', 'portfolio'], ['music', 'music'], ['contact', 'contact']
+      ['security', 'portfolio'], ['testimonials', 'testimonials'], ['contact', 'contact']
     ].map(([id, key]) => [document.getElementById(id), key]).filter(([el]) => el);
 
     const setActive = (key) => {
@@ -1005,13 +1005,13 @@
   }
 
   /* =========================================================
-     11. Formulario de contacto (sin servidor: honesto)
+     11. Formulario de contacto (fetch a contacto.php)
      ========================================================= */
   function initContactForm() {
     const form = $('#contact-form');
     if (!form) return;
     const status = $('#contact-status');
-    /* Estados de color en CSS: info (sin servidor), error (validación), ok (reservado) */
+    /* Estados de color en CSS: info (enviando), error, ok */
     const setStatus = (state, text) => {
       if (!status) return;
       status.dataset.state = state;
@@ -1020,10 +1020,26 @@
     const INVALID_MSG = 'Revisa los campos marcados antes de continuar.';
     // La validación nativa bloquea el envío antes del 'submit': 'invalid' no burbujea, de ahí la captura.
     form.addEventListener('invalid', () => setStatus('error', INVALID_MSG), true);
-    form.addEventListener('submit', (e) => {
+    const FAIL_MSG = 'No se pudo enviar el mensaje. Escríbeme por GitHub: github.com/DDREMARC.';
+    const button = $('button[type="submit"]', form);
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) { setStatus('error', INVALID_MSG); form.reportValidity(); return; }
-      setStatus('info', 'Este sitio aún no tiene un servidor de correo conectado, así que el mensaje no se envió. Escríbeme por GitHub: github.com/DDREMARC.');
+      setStatus('info', 'Enviando...');
+      if (button) button.disabled = true;
+      try {
+        const response = await fetch(form.getAttribute('action'), {
+          method: 'POST',
+          body: new URLSearchParams(new FormData(form))
+        });
+        const data = await response.json(); // sin PHP (local o Vercel) esto falla y cae al catch
+        setStatus(data.ok ? 'ok' : 'error', data.message || FAIL_MSG);
+        if (data.ok) form.reset();
+      } catch (error) {
+        setStatus('error', FAIL_MSG);
+      } finally {
+        if (button) button.disabled = false;
+      }
     });
   }
 
@@ -1362,7 +1378,7 @@
   function initReveal(ready) {
     if (!('IntersectionObserver' in window)) return;
     const SELECTOR = '.section-head, .about-photo, .about-copy, .stat, .project-card, ' +
-      '.security-panel, .contact-form, .social-card, .comments, .footer-col';
+      '.security-panel, .testimonial, .contact-form, .social-card, .comments, .footer-col';
     const STEP_MS = 90;      // escalonado entre elementos que entran a la vez
     const MAX_STEPS = 5;
     let io = null;

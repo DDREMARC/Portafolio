@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DREMARC | Portafolio</title>
-  <meta name="description" content="Portafolio de DREMARC (DDREMARC en GitHub): proyectos en Java, JavaScript, Python y HTML.">
+  <title>ANGEL | Portafolio</title>
+  <meta name="description" content="Portafolio de ANGEL (DDREMARC en GitHub): proyectos en Java, JavaScript, Python y HTML.">
   <meta name="theme-color" content="#050507">
   <link rel="icon" href="./assets/fable/security-lock-static.svg" type="image/svg+xml">
 
@@ -13,16 +13,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./fx-projects.css">
-  <link rel="stylesheet" href="./fx-music.css">
   <link rel="stylesheet" href="./fx-text.css">
   <link rel="stylesheet" href="./fx-nav.css">
   <script src="./app.js" defer></script>
   <script src="./vendor/gsap.min.js" defer></script>
   <script src="./fx-projects.js" defer></script>
-  <script src="./music-data.js" defer></script>
-  <script src="./fx-music.js" defer></script>
   <script src="./fx-text.js" defer></script>
   <script src="./fx-nav.js" defer></script>
+  <script src="./spa.js" defer></script>
   <noscript><style>#preloader{display:none!important}</style></noscript>
 </head>
 <body>
@@ -85,7 +83,7 @@
       <a href="#home" class="is-active" data-nav="home">Home</a>
       <a href="#about" data-nav="about">About</a>
       <a href="#portfolio" data-nav="portfolio">Portfolio</a>
-      <a href="#music" data-nav="music">Música</a>
+      <a href="#testimonials" data-nav="testimonials">Testimonios</a>
       <a href="#contact" data-nav="contact">Contact</a>
     </nav>
 
@@ -107,7 +105,7 @@
 
         <h1 id="hero-title" class="hero-title">
           <span class="grad-text">Hola, soy</span>
-          <span class="hero-name" id="hero-name">DREMARC</span>
+          <span class="hero-name" id="hero-name">ANGEL</span>
         </h1>
 
         <!-- RotatingText (fx-text.js): sustituye el typewriter de abajo, que queda como respaldo sin JS -->
@@ -147,7 +145,7 @@
               <div class="lanyard-slot" aria-hidden="true"></div>
               <div class="lanyard-card-head"><span>DEV&nbsp;ID</span><span>GITHUB</span></div>
               <img class="lanyard-avatar" id="lanyard-avatar" src="https://avatars.githubusercontent.com/u/282370465?v=4" alt="Avatar de GitHub de DDREMARC" width="160" height="160" loading="eager" referrerpolicy="no-referrer" draggable="false">
-              <h2 class="lanyard-name" id="lanyard-name">DREMARC</h2>
+              <h2 class="lanyard-name" id="lanyard-name">ANGEL</h2>
               <p class="lanyard-role" id="lanyard-role">Estudiante de diseño y desarrollo de software</p>
               <p class="lanyard-handle">@DDREMARC</p>
               <div class="lanyard-barcode" id="lanyard-barcode" aria-hidden="true"></div>
@@ -174,7 +172,7 @@
         </figure>
 
         <div class="about-copy">
-          <p class="lead">Soy DREMARC (<span class="mono-tag">DDREMARC</span> en GitHub). Estudio en Tecsup (ciclo 2026, C24S A - 1) y construyo proyectos de Programación Orientada a Objetos en Java, bases de datos y desarrollo web con JavaScript.</p>
+          <p class="lead">Soy ANGEL (<span class="mono-tag">DDREMARC</span> en GitHub). Estudio en Tecsup (ciclo 2026, C24S A - 1) y construyo proyectos de Programación Orientada a Objetos en Java, bases de datos y desarrollo web con JavaScript.</p>
           <p>Aquí reúno lo que voy publicando: los proyectos finales de POO y Base de Datos, ejercicios en Java, una API del clima y varios sitios web.</p>
 
           <blockquote class="quote">
@@ -525,20 +523,76 @@
     </div>
   </section>
 
-  <!-- ============ MÚSICA: LO QUE MÁS ESCUCHO ============
-       Las 5 tarjetas (TiltedCard) las pinta fx-music.js a partir de window.TOP_SONGS (music-data.js):
-       [{ title, artist, cover, url }]. Portada local ./assets/music/cover-N.jpg o remota (i.ytimg.com);
-       si falla, degradado de respaldo. Sin JS sólo se ve el aviso <noscript>. -->
-  <section class="section" id="music" aria-labelledby="music-title">
+  <!-- ============ TESTIMONIOS ============
+       Las 3 tarjetas son MARCADORES: todavía no hay testimonios reales.
+       Publicar sólo opiniones reales y con permiso de quien las escribió (no inventar texto, nombres ni cargos).
+       Para rellenar una tarjeta:
+         1. Cambiar el texto del <p> dentro de .testimonial-quote.
+         2. Cambiar .testimonial-name y .testimonial-role, y el "?" de .avatar por la inicial.
+         3. Quitar la clase is-placeholder del <li> y borrar su <span class="testimonial-tag">.
+       Si hay menos de 3, borrar los <li> sobrantes. Cuando no quede ningún marcador, actualizar .section-sub. -->
+  <section class="section" id="testimonials" aria-labelledby="testimonials-title">
     <div class="container">
       <header class="section-head">
-        <span class="eyebrow">// 04 · MUSIC</span>
-        <h2 id="music-title" class="section-title">Lo que más <span class="grad-text">escucho</span></h2>
-        <p class="section-sub">Mi top 5 en YouTube Music. Pasa el cursor sobre una portada y haz clic para escucharla.</p>
+        <span class="eyebrow">// 04 · TESTIMONIOS</span>
+        <h2 id="testimonials-title" class="section-title">Lo que dicen de <span class="grad-text">mí</span></h2>
+        <p class="section-sub">Espacio reservado para opiniones de compañeros y docentes. Aún no hay testimonios publicados.</p>
       </header>
 
-      <ul id="music-list" class="fx-songs" aria-label="Mis canciones más escuchadas"></ul>
-      <noscript><p class="mono-tag">Activa JavaScript para ver la lista de canciones.</p></noscript>
+      <ul class="testimonials-grid">
+        <li class="testimonial glass is-placeholder">
+          <span class="testimonial-tag">Pendiente</span>
+          <figure>
+            <blockquote class="testimonial-quote">
+              <p>Aquí irá el testimonio de un compañero o docente.</p>
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <span class="avatar" aria-hidden="true">?</span>
+              <span class="testimonial-who">
+                <strong class="testimonial-name">Nombre pendiente</strong>
+                <span class="testimonial-role mono-tag">Rol pendiente</span>
+              </span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="testimonial glass is-placeholder">
+          <span class="testimonial-tag">Pendiente</span>
+          <figure>
+            <blockquote class="testimonial-quote">
+              <p>Aquí irá el testimonio de un compañero o docente.</p>
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <span class="avatar" aria-hidden="true">?</span>
+              <span class="testimonial-who">
+                <strong class="testimonial-name">Nombre pendiente</strong>
+                <span class="testimonial-role mono-tag">Rol pendiente</span>
+              </span>
+            </figcaption>
+          </figure>
+        </li>
+        <li class="testimonial glass is-placeholder">
+          <span class="testimonial-tag">Pendiente</span>
+          <figure>
+            <blockquote class="testimonial-quote">
+              <p>Aquí irá el testimonio de un compañero o docente.</p>
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <span class="avatar" aria-hidden="true">?</span>
+              <span class="testimonial-who">
+                <strong class="testimonial-name">Nombre pendiente</strong>
+                <span class="testimonial-role mono-tag">Rol pendiente</span>
+              </span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+
+      <!-- Botones adelante / atrás (spa.js) -->
+      <div class="testimonios-controles" id="controlesTestimonios" hidden>
+        <button class="btn btn-glass" type="button" id="btnAtras" aria-label="Testimonio anterior">&#9664;</button>
+        <span class="mono-tag" id="contadorTestimonios"></span>
+        <button class="btn btn-glass" type="button" id="btnAdelante" aria-label="Testimonio siguiente">&#9654;</button>
+      </div>
     </div>
   </section>
 
@@ -552,9 +606,15 @@
 
       <div class="contact-grid">
         <div class="contact-left">
-          <form class="contact-form glass" id="contact-form" action="#" method="get" data-form="contact">
+          <form class="contact-form glass" id="contact-form" action="./contacto.php" method="post" data-form="contact">
             <h3 class="card-title">Envíame un mensaje</h3>
-            <p class="form-notice">Este formulario aún no está conectado a un servidor de correo, así que no envía nada. Escríbeme por <a href="https://github.com/DDREMARC" target="_blank" rel="noopener noreferrer">github.com/DDREMARC</a>.</p>
+            <p class="form-notice">Tu mensaje se guarda en mi base de datos. También puedes escribirme por <a href="https://github.com/DDREMARC" target="_blank" rel="noopener noreferrer">github.com/DDREMARC</a>.</p>
+            <!-- Campo trampa contra bots: las personas no lo ven -->
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <label class="field">
+              <span>Celular (opcional)</span>
+              <input type="tel" name="phone" autocomplete="tel-national" placeholder="987654321" maxlength="9" pattern="[0-9]{9}" inputmode="numeric">
+            </label>
             <label class="field">
               <span>Nombre</span>
               <input type="text" name="name" autocomplete="name" placeholder="Tu nombre" required>
@@ -623,9 +683,9 @@
             <li class="comment is-pinned" data-comment-id="pinned">
               <span class="pin-badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>PINNED</span>
               <div class="comment-top">
-                <span class="avatar" aria-hidden="true">D</span>
+                <span class="avatar" aria-hidden="true">A</span>
                 <div>
-                  <strong class="comment-author">DREMARC</strong>
+                  <strong class="comment-author">ANGEL</strong>
                   <span class="comment-time mono-tag">Autor del sitio</span>
                 </div>
               </div>
@@ -684,9 +744,12 @@
         </ul>
       </div>
     </div>
-    <p class="copyright">© 2026 DREMARC (DDREMARC). Todos los derechos reservados.</p>
+    <p class="copyright">© 2026 ANGEL (DDREMARC). Todos los derechos reservados.</p>
   </div>
 </footer>
+
+<!-- Botón subir (spa.js) -->
+<a class="subir" id="subir" href="#home" aria-label="Volver arriba">&#9650;</a>
 
 <!-- ============ MODAL DE PROYECTO ============ -->
 <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">

@@ -617,6 +617,23 @@ input, textarea { font: inherit; }
 .emblem { width: 62%; filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.45)); }
 .emblem img, .emblem svg { width: 100%; height: auto; }
 
+/* ---------- 10b. Testimonios ---------- */
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.testimonial { display: flex; flex-direction: column; gap: 18px; padding: clamp(22px, 3vw, 30px); }
+.testimonial:hover { transform: translateY(var(--lift)); box-shadow: var(--hover-shadow); }
+.testimonial figure { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.testimonial-quote { font-size: 1.05rem; color: #D4D4D8; overflow-wrap: anywhere; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--glass-border); }
+.testimonial-who { min-width: 0; overflow-wrap: anywhere; }
+.testimonial-name { display: block; color: var(--text-primary); font-size: 0.98rem; }
+.testimonial-role { display: block; }
+/* Marcador sin rellenar: borde discontinuo y etiqueta "Pendiente" */
+.testimonial.is-placeholder { border-style: dashed; border-color: var(--glass-edge); }
+.testimonial-tag { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--glass-thick); color: var(--text-accent); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+@media (max-width: 860px) {
+  .testimonials-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- 11. Contacto + comentarios ---------- */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 40px); align-items: start; }
 .contact-left { display: flex; flex-direction: column; gap: 24px; }
@@ -809,7 +826,7 @@ input, textarea { font: inherit; }
 
 /* ---------- 16. GradientText (React Bits, versión sólo CSS) ----------
    Degradado lineal de 3 colores en los h2 de sección (#about, #portfolio,
-   #security, #contact): luz neutra > naranja claro > ámbar > luz neutra.
+   #security, #testimonials, #contact): luz neutra > naranja claro > ámbar > luz neutra.
    Mueve sólo background-position (yoyo, sin JS). El lienzo mide 300% del
    título, así sólo se ve un tercio del degradado a la vez y el naranja
    nunca domina. width: fit-content hace que el degradado cubra el texto y no
@@ -875,3 +892,12 @@ input, textarea { font: inherit; }
 .form-status[data-state="info"] { color: var(--text-secondary); }
 .form-status[data-state="error"] { color: #FCA5A5; }
 .form-status[data-state="ok"] { color: #86EFAC; }
+
+/* ---------- 19. Efectos del spa (spa.js): carrusel, header y boton subir ---------- */
+.testimonials-grid.carrusel { grid-template-columns: minmax(0, 640px); justify-content: center; }
+.testimonials-grid.carrusel .testimonial:not(.activa) { display: none; }
+.testimonios-controles { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; }
+.testimonios-controles[hidden] { display: none; }
+.navbar.header-color { background: rgba(60, 24, 6, 0.88); transition: background 0.5s; }
+.subir { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--accent); background: var(--bg-elevated); color: var(--accent); visibility: hidden; opacity: 0; transition: opacity 0.4s, visibility 0.4s; }
+.subir.subir-visible { visibility: visible; opacity: 1; }
